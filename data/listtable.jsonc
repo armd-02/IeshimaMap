@@ -1,0 +1,12 @@
+{
+    "list": {
+        "columns": {
+            "style": [
+                { "className": "col-5" },
+                { "className": "col-7" }
+            ],
+            "poiFields": ["id", "#category", "name"],
+            "actFields": ["id", "#category", "title"]
+        }
+    }
+}

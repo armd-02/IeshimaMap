@@ -10,10 +10,12 @@
     },
     "system": {
         "OverPassServer": [
+            // "http://overpass.openacrossbase.net/api/interpreter",
             "https://armd-01.sakura.ne.jp/api/interpreter",
             "https://overpass-api.de/api/interpreter",
             "https://overpass.private.coffee/api/interpreter"
-        ]
+        ],
+        "NoChacheServer": "https://overpass-api.de/api/interpreter"
     },
     "tile": {
         "OSMFJ_NOPOI": {

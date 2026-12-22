@@ -1,5 +1,28 @@
 // Community Mapmaker User Config
 {
+    "mapDisplayStatus": {
+        "use": false
+    },
+    "activity": {
+        "showPreview": false
+    },
+    "news": {
+        "use": false,
+        "items": [
+            {
+                "headline": {
+                    "ja": "マップを更新しました。施設名やキーワードで検索できます。",
+                    "en": "Map update: Search for places by name or keyword."
+                }
+            },
+            {
+                "headline": {
+                    "ja": "気になる施設は、詳細画面からお気に入りに登録できます。",
+                    "en": "Open a place to save it to your favorites."
+                }
+            }
+        ]
+    },
     "map": {
         "miniMap": true, // miniMap表示時はtrue
         "changeMap": false, // 地図切り替え時はtrue
@@ -35,6 +58,7 @@
     "icon": {
         "fgPath": "icon",
         "bgPath": "image",
+        "flagPath": "./flags/w40",
         "shadow": 0.6,
         "attention": 0.6,
         "green": 0.6,
@@ -46,7 +70,32 @@
             "Noto Sans Regular"
         ], // 使用可能なフォント（spriteに依存）
         "textSize": 10.5,
-        "textViewZoom": 15.5 // アイコンに文字を表示するズームレベル
+        "textViewZoom": 15.5, // アイコンに文字を表示するズームレベル
+        "markerColors": {
+            "hover": {
+                "stroke": "#e9a05b"
+            },
+            "attention": {
+                "fill": "#ffffff",
+                "stroke": "#ffc786"
+            },
+            "green": {
+                "fill": "#ffffff",
+                "stroke": "#51b3a1"
+            },
+            "middle": {
+                "fill": "#ffffff",
+                "stroke": "#4d77ac"
+            },
+            "normal": {
+                "fill": "#ffffff",
+                "stroke": "#bfbfe1"
+            },
+            "visited": {
+                "fill": "#ffffff",
+                "stroke": "#9c9c9c"
+            }
+        }
     },
     "poiView": {
         "poiActLoad": true, // 起動時にActivityを読み込むか
@@ -84,9 +133,13 @@
         },
         "action": "ChangePoi" // ChangeMap:背景地図切り替え / ChangePoi:メニューに会ったOverpass名のPOIを表示
     },
+    "sideBar": {
+        "everyView": true,
+        "initView": "view",
+        "defaultHeightRatio": 0.6
+    },
     "listTable": {
         "backgroundImage": "./image/bgimage.jpg",
-        "height": 0.6, // リスト時の高さ(1を最大とした割合)
         "category": "menu", // カテゴリ選択 / activity:アクティビティリスト / tags:タグ / menu: タグベースの手動カテゴリ
         "target": "targets", // targets: / activity:google sheetsを表示 
         "allActs": true, // true: 全てのactivityを常に表示 / false: 画面内のActivityのみ表示
@@ -109,8 +162,8 @@
         "targetName": "activity"
     },
     "static": {
-        "mode": false,
-        "osmjson": ""
+        "use": false,
+        "osmjsons": []
     },
     "wikipedia": {
         "marker": "wikipedia.svg",
@@ -154,12 +207,12 @@
             },
             {
                 "glot-model": "export_visited",
-                "linkto": "javascript:visitedCont.export()",
+                "linkto": "javascript:poiStatusCont.export()",
                 "divider": false
             },
             {
                 "glot-model": "import_visited",
-                "linkto": "javascript:visitedCont.import()",
+                "linkto": "javascript:poiStatusCont.import()",
                 "divider": false
             }
         ],
@@ -177,7 +230,7 @@
             },
             {
                 "glot-model": "osm_open",
-                "linkto": "javascript:winCont.osm_open(cMapMaker.open_osmid)",
+                "linkto": "javascript:winCont.osm_open(cMapMaker.openOSMid)",
                 "divider": false
             }
         ],
@@ -207,7 +260,7 @@
         "visited": [
             {
                 "btn_class": "btn btn-light border-secondary pe-auto",
-                "code": "javascript:visitedCont.import_load()",
+                "code": "javascript:poiStatusCont.import_load()",
                 "icon_class": "fa-solid fa-cloud-arrow-up",
                 "btn_glot_name": "act_upload"
             }
